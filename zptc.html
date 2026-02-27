@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPTC Dashboard - Coming Soon</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #dbeafe;   /* single color */
+    overflow-x: hidden;
+}
+
+    /* HEADER AREA */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background: rgb(249, 251, 252);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .header img {
+        width: 180px;
+        height: 180px;
+        object-fit: contain;
+        transition: transform 0.4s;
+    }
+
+    .header img:hover {
+        transform: rotateY(360deg);
+    }
+
+    .header-title {
+        font-size: 56px;
+        font-weight: bold;
+        color: #1e3a8a;
+        text-shadow: 1px 1px 2px white;
+        text-align: center;
+        flex: 1;
+    }
+
+    /* NAV BAR */
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+        align-items: center;
+        padding: 12px;
+        background: #1e3a8a;
+        color: white;
+    }
+
+    .nav a {
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        transition: 0.25s;
+        font-size: 18px;
+    }
+
+    .nav a:hover {
+        background: white;
+        color: #1e3a8a;
+        transform: translateY(-4px);
+    }
+
+    /* WELCOME SECTION */
+    .welcome {
+        text-align: center;
+        margin-top: 200px;
+        font-size: 80px;
+        font-weight: bold;
+        color: #0f172a;
+        animation: fadeScale 1.5s ease-out;
+    }
+
+    @keyframes fadeScale {
+        0% { opacity: 0; transform: scale(0.7); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* AI CHATBOT */
+    .chatbot-btn {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 70px;
+        height: 70px;
+        background: #adccf8;
+        color: white;
+        font-size: 14px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.25);
+        transition: transform 0.25s;
+    }
+
+    .chatbot-btn:hover {
+        transform: scale(1.1) rotate(5deg);
+        background: #72ccf2;
+    }
+
+    .footer {
+        margin-top: 250px;
+        font-size: 22px;
+        text-align: center;
+        color: #374151;
+    }
+
+    /* 📱 MOBILE RESPONSIVE */
+    @media(max-width: 768px) {
+        .header {
+            padding: 10px 15px;
+        }
+        .header img {
+            width: 80px;
+            height: 80px;
+        }
+        .header-title {
+            font-size: 32px;
+        }
+        .nav a {
+            font-size: 15px;
+            padding: 5px 8px;
+        }
+        .welcome {
+            margin-top: 120px;
+            font-size: 36px;
+        }
+        .footer {
+            margin-top: 150px;
+            font-size: 16px;
+        }
+        .chatbot-btn {
+            width: 55px;
+            height: 55px;
+            font-size: 11px;
+        }
+    }
+/* Coming soon text */
+.soon-text {
+    margin-top: 180px;
+    text-align: center;
+    font-size: 64px;
+    font-weight: bold;
+    color: #0f172a;
+    animation: fadeScale 2s infinite alternate ease-in-out;
+}
+@keyframes fadeScale {
+    from { opacity: 0.5; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1.1); }
+}
+    /* 📱 SMALL PHONE FIX */
+    @media(max-width: 480px) {
+        .nav {
+            gap: 10px;
+        }
+        .nav a {
+            padding: 4px 6px;
+            font-size: 14px;
+        }
+    }
+.zptc-container{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:60px;
+    margin-top:100px;
+}
+
+.zptc-card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0px 15px 35px rgba(0,0,0,0.25);
+    width:350px;
+    text-align:center;
+}
+
+.zptc-card select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:8px;
+    border:2px solid #1e3a8a;
+}
+
+.zptc-card button{
+    margin-top:15px;
+}
+
+.seat-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0px 15px 35px rgba(0,0,0,0.25);
+    width:400px;
+    text-align:center;
+}
+.party-box{
+    background:#f9fafb;
+    padding:15px;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.party-box:hover{
+    transform: translateY(-6px);
+}
+
+
+.seat-box:hover{
+    transform: translateY(-8px);
+}
+.party-logo{
+    width:70px;
+    height:70px;
+    object-fit:contain;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.party-logo:hover{
+    transform:scale(1.15);
+}
+
+
+.gold{
+    border:4px solid gold;
+    border-radius:50%;
+    padding:6px;
+    box-shadow:0px 0px 15px gold;
+}
+
+.seat-wrapper{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="gov_logo.png" alt="Gov Logo">
+    <div class="header-title">AI Election Analysis</div>
+    <img src="election_logo.png" alt="Election Logo">
+</div>
+
+<div class="nav">
+    <a href="index.html">Home</a>
+    <a href="mla.html">MLA</a>
+    <a href="mp.html">MP</a>
+    <a href="mlc.html">MLC</a>
+    <a href="sarpanch.html">Sarpanch</a>
+    <a href="mptc.html"><b>MPTC</b></a>
+    <a href="zptc.html">ZPTC</a>
+    <a href="municipality.html">Municipality</a>
+    <a href="profile.html">Your Details</a>
+</div>
+
+<div class="zptc-container">
+
+    <!-- LEFT SIDE SELECTION -->
+    <div class="zptc-card">
+        <h2>Select ZPTC Details</h2>
+
+        <select id="year">
+            <option value="">Select Year</option>
+            <option value="2014">2014</option>
+            <option value="2019">2019</option>
+        </select>
+
+        <select id="district">
+            <option value="">Select District</option>
+        </select>
+
+        <select id="constituency">
+            <option value="">Select Constituency</option>
+        </select>
+
+        <button onclick="submitZPTC()">Submit</button>
+    </div>
+
+
+    <!-- RIGHT SIDE SEAT DISTRIBUTION -->
+   <div class="seat-box">
+    <h3>Seat Distribution</h3>
+    <div id="seatContainer" class="seat-wrapper"></div>
+</div>
+
+
+</div>
+
+
+<div class="chatbot-btn" onclick="window.location.href='chat.html'">
+    AI Chat<br>Bot
+</div>
+
+<div class="footer">@AI_ElectionTeam</div>
+<script>
+const API="http://localhost:5000";
+
+const yearSelect = document.getElementById("year");
+const districtSelect = document.getElementById("district");
+const constituencySelect = document.getElementById("constituency");
+
+/* ===============================
+   EVENT LISTENERS
+=================================*/
+
+yearSelect.addEventListener("change", function(){
+    loadSeatSummary();
+    loadDistricts();
+});
+
+districtSelect.addEventListener("change", loadConstituencies);
+
+/* ===============================
+   LOAD SEAT DISTRIBUTION
+=================================*/
+
+async function loadSeatSummary(){
+    const year = yearSelect.value;
+    if(!year) return;
+
+    const res = await fetch(`${API}/zptc/summary/${year}`);
+    const data = await res.json();
+
+    const seats = data.seats;
+    const maxSeats = Math.max(...Object.values(seats));
+
+    let html="";
+
+    for(const party in seats){
+
+        let logo = getLogo(party);
+        let goldClass = seats[party] === maxSeats ? "gold" : "";
+
+        html += `
+            <div class="party-box">
+                <img src="${logo}" class="party-logo ${goldClass}"
+                onclick="alert('${party} won ${seats[party]} seats')">
+                <p><b>${seats[party]}</b> seats</p>
+            </div>
+        `;
+    }
+
+    document.getElementById("seatContainer").innerHTML=html;
+}
+
+/* ===============================
+   LOAD DISTRICTS
+=================================*/
+
+async function loadDistricts(){
+
+    const year = yearSelect.value;
+    if(!year) return;
+
+    const res = await fetch(`${API}/zptc/districts/${year}`);
+    const data = await res.json();
+
+    districtSelect.innerHTML = '<option value="">Select District</option>';
+    constituencySelect.innerHTML = '<option value="">Select Constituency</option>';
+
+    data.forEach(d=>{
+        districtSelect.innerHTML += `<option value="${d}">${d}</option>`;
+    });
+}
+
+/* ===============================
+   LOAD CONSTITUENCIES
+=================================*/
+
+async function loadConstituencies(){
+
+    const year = yearSelect.value;
+    const district = districtSelect.value;
+    if(!district) return;
+
+    const res = await fetch(`${API}/zptc/constituencies/${year}/${district}`);
+    const data = await res.json();
+
+    constituencySelect.innerHTML = '<option value="">Select Constituency</option>';
+
+    data.forEach(c=>{
+        constituencySelect.innerHTML += `<option value="${c}">${c}</option>`;
+    });
+}
+
+/* ===============================
+   LOGO MAPPING
+=================================*/
+
+function getLogo(p){
+    if(p==="TRS") return "trs.png";
+    if(p==="INC") return "congress.png";
+    if(p==="BJP") return "bjp.png";
+    if(p==="BRS") return "brs.png";
+    if(p==="TDP") return "tdp.png";
+    if(p==="CPI") return "cpi.png";
+    if(p==="CPI(M)") return "cpi.png";
+    if(p==="IND") return "default_pic.png";
+    if(p==="INDEPENDENT") return "default_pic.png";
+    if(p==="YSRCP") return "ysrcp.png";
+    if(p==="BSP") return "bsp.png";
+    if(p==="AIFB") return "aifb.png";
+    return "party.png";
+}
+
+/* ===============================
+   SUBMIT
+=================================*/
+
+function submitZPTC(){
+
+    const y = yearSelect.value;
+    const d = districtSelect.value;
+    const c = constituencySelect.value;
+
+    if(!y || !d || !c){
+        alert("Select All Fields");
+        return;
+    }
+
+    window.location.href =
+    `zptc_result.html?year=${y}&district=${d}&constituency=${c}`;
+}
+</script>
+
+
+</body>
+</html>

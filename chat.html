@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Election ChatBot</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #dbeafe;   /* single color */
+    overflow-x: hidden;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    background:white;
+    padding:15px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.2);
+}
+
+.header img{ width:70px; }
+
+.header h1{
+    color:#1e3a8a;
+    font-size:32px;
+}
+
+/* CHAT AREA */
+.chat-container{
+    width:70%;
+    margin:40px auto;
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+    height:520px;
+    display:flex;
+    flex-direction:column;
+}
+
+.messages{
+    flex:1;
+    overflow-y:auto;
+    padding:10px;
+}
+
+.user-msg{text-align:right;margin:10px;}
+.bot-msg{text-align:left;margin:10px;}
+
+.bubble{
+    display:inline-block;
+    padding:12px 18px;
+    border-radius:15px;
+    max-width:70%;
+}
+
+.user-msg .bubble{
+    background:#2563eb;
+    color:white;
+}
+
+.bot-msg .bubble{
+    background:#f1f5f9;
+}
+
+/* INPUT */
+.input-area{
+    display:flex;
+    gap:10px;
+}
+
+input{
+    flex:1;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:10px 20px;
+    height: 40px;
+    width: 100px;
+    background:#1e3a8a;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+button:hover{ background:#2563eb; }
+
+.footer{
+    text-align:center;
+    margin-top:15px;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="election_logo.png">
+    <h1>AI Election Analysis</h1>
+</div>
+
+<div class="chat-container">
+
+    <div class="messages" id="chatBox"></div>
+
+    <div class="input-area">
+        <input type="text" id="question" placeholder="Ask election question...">
+        <button onclick="sendQuestion()">Send</button>
+    </div>
+
+    <div class="footer">@AI_ElectionTeam</div>
+<button class="back-btn" onclick="location.href='index.html'">⬅ Back</button>
+</div>
+
+<script>
+const API="http://localhost:5000";
+
+async function sendQuestion(){
+
+    const input=document.getElementById("question");
+    const question=input.value.trim();
+    if(!question) return;
+
+    addMessage(question,"user");
+    input.value="";
+
+    try{
+
+        const res = await fetch(`${API}/chatbot/query?q=${encodeURIComponent(question)}`);
+        const data = await res.json();
+
+        if(data.error){
+            addMessage(data.error,"bot");
+            return;
+        }
+
+        let html = "";
+
+/* ================= MLA / MP / ZPTC ================= */
+if(data.type==="MLA" || data.type==="MP" || data.type==="ZPTC"){
+
+    html = `
+    🏆 <b>${data.type} Result (${data.year})</b><br><br>
+    📍 Constituency: <b>${data.constituency}</b><br>
+    👤 Winner: <b>${data.winner}</b><br>
+    🏛 Party: <b>${data.party || data.winner_party}</b><br>
+    🗳 Votes: ${data.winner_votes}<br>
+    🥈 Runner: ${data.runner}<br>
+    📊 Majority: ${data.majority}<br>
+    🧮 Total Votes: ${data.total_votes}
+    `;
+}
+
+/* ================= SARPANCH ================= */
+else if(data.type==="SARPANCH"){
+
+    html = `
+    🏡 <b>Sarpanch Result (${data.year})</b><br><br>
+    📍 Gram: <b>${data.gram}</b><br>
+    👤 Winner: <b>${data.candidate}</b><br>
+    🏛 Party: ${data.party}<br>
+    📌 Reservation: ${data.reserved}
+    `;
+}
+
+/* ================= MPTC ================= */
+else if(data.type==="MPTC"){
+
+    html = `🗳 <b>MPTC Members (${data.mandal} - ${data.year})</b><br><br>`;
+
+    data.members.forEach(m=>{
+        html += `📍 ${m.constituency} — <b>${m.party}</b><br>`;
+    });
+}
+
+/* ================= MLC ================= */
+else if(data.type==="MLC"){
+
+    html = `🏛 <b>MLC Results (${data.year})</b><br><br>`;
+
+    data.results.forEach(r=>{
+        html += `
+        👤 ${r.mlc_name}<br>
+        🏛 ${r.party}<br>
+        📍 ${r.constituency}<br>
+        🧾 ${r.election_type}<br><br>`;
+    });
+}
+
+/* ================= MUNICIPALITY ================= */
+else if(data.type==="MUNICIPALITY"){
+
+    html = `
+    🏙 <b>${data.municipality} Municipality (${data.year})</b><br><br>
+    🏆 Leading Party: <b>${data.leading_party}</b><br><br>
+    📊 Seat Distribution:<br>
+    `;
+
+    for(const p in data.seats){
+        html += `${p} : ${data.seats[p]} seats<br>`;
+    }
+}
+
+/* ================= UNKNOWN ================= */
+else{
+    html = "No matching election data found.";
+}
+
+addMessage(html,"bot");
+
+    }catch(err){
+        addMessage("Server error.","bot");
+    }
+}
+
+function addMessage(text,type){
+
+    const chat=document.getElementById("chatBox");
+
+    const msg=document.createElement("div");
+    msg.className=type+"-msg";
+
+    const bubble=document.createElement("div");
+    bubble.className="bubble";
+    bubble.innerHTML=text;
+
+    msg.appendChild(bubble);
+    chat.appendChild(msg);
+
+    chat.scrollTop=chat.scrollHeight;
+}
+</script>
+
+
+</body>
+</html>

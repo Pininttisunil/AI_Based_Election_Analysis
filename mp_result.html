@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MP Election Result</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #dbeafe;   /* single color */
+    overflow-x: hidden;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.header img { width: 160px; }
+
+.header-title {
+    font-size: 50px;
+    font-weight: bold;
+    color: #1e3a8a;
+    text-align: center;
+    flex: 1;
+}
+
+/* NAV */
+.nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 12px;
+    background: #1e3a8a;
+}
+
+.nav a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 6px 12px;
+}
+
+/* RESULT CARD */
+.result-card {
+    width: 85%;
+    margin: 60px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0px 12px 30px rgba(0,0,0,0.3);
+}
+
+.dashboard-title {
+    text-align: center;
+    font-size: 32px;
+    color: #1e3a8a;
+    margin-bottom: 30px;
+}
+
+.result-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+.party-logo {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+}
+
+/* Charts */
+.chart-box {
+    width: 50%;
+    margin: 5px auto;
+}
+
+/* Back */
+.back-btn {
+    margin-top: 30px;
+    padding: 12px 25px;
+    font-size: 18px;
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+/* AI CHATBOT */
+    .chatbot-btn {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 70px;
+        height: 70px;
+        background: #adccf8;
+        color: white;
+        font-size: 14px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.25);
+        transition: transform 0.25s;
+    }
+
+    .chatbot-btn:hover {
+        transform: scale(1.1) rotate(5deg);
+        background: #72ccf2;
+    }
+
+    .footer {
+        margin-top: 250px;
+        font-size: 22px;
+        text-align: center;
+        color: #374151;
+    }
+
+    /* 📱 MOBILE RESPONSIVE */
+    @media(max-width: 768px) {
+        .header {
+            padding: 10px 15px;
+        }
+        .header img {
+            width: 80px;
+            height: 80px;
+        }
+        .header-title {
+            font-size: 32px;
+        }
+        .nav a {
+            font-size: 15px;
+            padding: 5px 8px;
+        }
+        .welcome {
+            margin-top: 120px;
+            font-size: 36px;
+        }
+        .footer {
+            margin-top: 150px;
+            font-size: 16px;
+        }
+        .chatbot-btn {
+            width: 55px;
+            height: 55px;
+            font-size: 11px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="gov_logo.png">
+    <div class="header-title">AI Election Analysis</div>
+    <img src="election_logo.png">
+</div>
+
+<div class="nav">
+    <a href="index.html">Home</a>
+    <a href="mla.html">MLA</a>
+    <a href="mp.html">MP</a>
+    <a href="mlc.html">MLC</a>
+    <a href="sarpanch.html">Sarpanch</a>
+    <a href="mptc.html"><b>MPTC</b></a>
+    <a href="zptc.html">ZPTC</a>
+    <a href="municipality.html">Municipality</a>
+    <a href="profile.html">Your Details</a>
+</div>
+
+<div class="result-card">
+
+<div class="dashboard-title">
+    Election Result Analysis Dashboard
+</div>
+
+<div class="result-top">
+    <div>
+        <h2 id="constituency"></h2>
+        <p><b>Year:</b> <span id="year"></span></p>
+
+        <hr>
+
+        <p><b>Winner:</b> <span id="winner"></span></p>
+        <p><b>Winner Party:</b> <span id="party"></span></p>
+        <p><b>Winner Votes:</b> <span id="winnerVotes"></span></p>
+        <p><b>Winner Vote Share:</b> <span id="winnerShare"></span>%</p>
+
+        <hr>
+
+        <p><b>Runner-up:</b> <span id="runner"></span></p>
+        <p><b>Runner Party:</b> <span id="runnerParty"></span></p>
+        <p><b>Runner Votes:</b> <span id="runnerVotes"></span></p>
+        <p><b>Runner Vote Share:</b> <span id="runnerShare"></span>%</p>
+
+        <hr>
+
+        <p><b>Majority:</b> <span id="majority"></span></p>
+        <p><b>Total Votes:</b> <span id="totalVotes"></span></p>
+    </div>
+
+    <div style="text-align:center">
+        <h3>Winner Party</h3>
+        <img id="partyLogo" class="party-logo">
+
+        <h3>Runner Party</h3>
+        <img id="runnerLogo" class="party-logo">
+    </div>
+</div>
+<h2 style="
+text-align:center;
+color:#1e3a8a;
+margin-top:40px;
+font-size:28px;">
+Detailed Votes Analysis
+</h2>
+
+<!-- Graph 1 -->
+<div class="chart-box">
+<canvas id="chart1"></canvas>
+</div>
+
+<!-- Graph 2 -->
+<div class="chart-box">
+<canvas id="chart2"></canvas>
+</div>
+
+<!-- Graph 3 -->
+<div class="chart-box">
+<canvas id="chart3"></canvas>
+</div>
+
+<button class="back-btn" onclick="location.href='mp.html'">⬅ Back</button>
+
+<div class="chatbot-btn" onclick="window.location.href='chat.html'">
+    AI Chat<br>Bot
+</div>
+
+<div class="footer">@AI_ElectionTeam</div>
+</div>
+
+<script>
+const API = "http://localhost:5000";
+const params = new URLSearchParams(window.location.search);
+
+fetch(`${API}/mp/result?year=${params.get("year")}&constituency=${params.get("constituency")}`)
+.then(res => res.json())
+.then(d => {
+
+document.getElementById("constituency").textContent = d.constituency;
+document.getElementById("year").textContent = d.year;
+document.getElementById("winner").textContent = d.winner;
+document.getElementById("party").textContent = d.winner_party;
+
+document.getElementById("winnerVotes").textContent = d.winner_votes;
+document.getElementById("runner").textContent = d.runner;
+document.getElementById("runnerParty").textContent = d.runner_party;
+document.getElementById("runnerVotes").textContent = d.runner_votes;
+document.getElementById("majority").textContent = d.majority;
+document.getElementById("totalVotes").textContent = d.total_votes;
+
+let winnerVotes = Number(d.winner_votes);
+let runnerVotes = Number(d.runner_votes);
+let totalVotes = Number(d.total_votes);
+
+let winnerShare = ((winnerVotes / totalVotes) * 100).toFixed(2);
+let runnerShare = ((runnerVotes / totalVotes) * 100).toFixed(2);
+
+
+document.getElementById("winnerShare").textContent = winnerShare;
+document.getElementById("runnerShare").textContent = runnerShare;
+
+document.getElementById("partyLogo").src = getPartyLogo(d.winner_party);
+
+document.getElementById("runnerLogo").src = getPartyLogo(d.runner_party);
+
+drawCharts(d);
+
+});
+
+function getPartyLogo(party){
+return party==="BJP"?"bjp.png":
+party==="Congress"?"congress.png":
+party==="TRS"?"trs.png":
+party==="AIMIM"?"aimim.png":
+party==="TDP"?"tdp.png":
+party==="YSR Congress"?"ysrcp.png":
+party==="BRS"?"brs.png":
+"default.png";
+}
+
+function drawCharts(d){
+
+new Chart(chart1,{
+type:"bar",
+data:{
+labels:["Winner","Runner"],
+datasets:[{
+label:"Votes",
+data:[d.winner_votes,d.runner_votes],
+backgroundColor:["green","red"]
+}]
+}
+});
+
+new Chart(chart2,{
+type:"pie",
+data:{
+labels:["Winner","Runner"],
+datasets:[{
+data:[d.winner_votes,d.runner_votes],
+backgroundColor:["blue","orange"]
+}]
+}
+});
+
+new Chart(chart3,{
+type:"doughnut",
+data:{
+labels:["Majority","Remaining"],
+datasets:[{
+data:[d.majority,d.total_votes-d.majority],
+backgroundColor:["purple","grey"]
+}]
+}
+});
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MP Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #dbeafe;   /* single color */
+    overflow-x: hidden;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.header img { width: 160px; }
+
+.header-title {
+    font-size: 50px;
+    font-weight: bold;
+    color: #1e3a8a;
+    text-align: center;
+    flex: 1;
+}
+
+/* NAV */
+.nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 12px;
+    background: #1e3a8a;
+}
+
+.nav a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 6px 12px;
+}
+
+/* MAIN GRID */
+.main-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    width: 85%;
+    margin: 80px auto;
+}
+/* GOLD HIGHLIGHT */
+.gold-party {
+    border: 4px solid gold;
+    border-radius: 50%;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px gold; }
+    to { box-shadow: 0 0 25px gold; }
+}
+
+/* Smooth appearance */
+.fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* CARD STYLE */
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0px 12px 30px rgba(0,0,0,0.3);
+}
+
+/* FORM */
+select, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* PARTY GRID */
+.party-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.party-grid img {
+    width: 70px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.party-grid img:hover {
+    transform: scale(1.2);
+}
+    .chatbot-btn {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 70px;
+        height: 70px;
+        background: #adccf8;
+        color: white;
+        font-size: 14px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.25);
+        transition: transform 0.25s;
+    }
+
+    .chatbot-btn:hover {
+        transform: scale(1.1) rotate(5deg);
+        background: #72ccf2;
+    }
+
+    .footer {
+        margin-top: 50px;
+        font-size: 22px;
+        text-align: center;
+        color: #374151;
+    }
+
+    /* 📱 MOBILE RESPONSIVE */
+    @media(max-width: 768px) {
+        .header {
+            padding: 10px 15px;
+        }
+        .header img {
+            width: 80px;
+            height: 80px;
+        }
+        .header-title {
+            font-size: 32px;
+        }
+        .nav a {
+            font-size: 15px;
+            padding: 5px 8px;
+        }
+        .welcome {
+            margin-top: 120px;
+            font-size: 36px;
+        }
+        .footer {
+            margin-top: 150px;
+            font-size: 16px;
+        }
+        .chatbot-btn {
+            width: 55px;
+            height: 55px;
+            font-size: 11px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="gov_logo.png">
+    <div class="header-title">AI Election Analysis</div>
+    <img src="election_logo.png">
+</div>
+
+<div class="nav">
+    <a href="index.html">Home</a>
+    <a href="mla.html">MLA</a>
+    <a href="mp.html"><b>MP</b></a>
+    <a href="mlc.html">MLC</a>
+    <a href="sarpanch.html">Sarpanch</a>
+    <a href="mptc.html">MPTC</a>
+    <a href="zptc.html">ZPTC</a>
+    <a href="municipality.html">Municipality</a>
+    <a href="profile.html">Your Details</a>
+</div>
+
+<div class="main-container">
+
+    <!-- LEFT CARD -->
+    <div class="card">
+        <h2 style="color:#1e3a8a;">Select MP Details</h2>
+
+        <select id="year">
+            <option value="">Select Year</option>
+            <option value="2014">2014</option>
+            <option value="2019">2019</option>
+            <option value="2024">2024</option>
+        </select>
+
+        <select id="constituency">
+            <option value="">Select Constituency</option>
+        </select>
+
+        <button onclick="submitMP()">Submit</button>
+    </div>
+
+    <!-- RIGHT CARD -->
+    <div class="card">
+        <h2 style="text-align:center;color:#1e3a8a;">Seat Distribution</h2>
+        <div id="summaryBox" class="party-grid"></div>
+    </div>
+
+<div class="chatbot-btn" onclick="window.location.href='chat.html'">
+    AI Chat<br>Bot
+</div>
+
+<div class="footer">@AI_ElectionTeam</div>
+</div>
+
+</div>
+
+<script>
+const API="http://localhost:5000";
+
+document.getElementById("year").addEventListener("change", loadMPData);
+
+async function loadMPData(){
+
+    const year=document.getElementById("year").value;
+    if(!year) return;
+
+    // Load Constituencies
+    const res1=await fetch(`${API}/mp/constituencies/${year}`);
+    const cons=await res1.json();
+
+    const cSelect=document.getElementById("constituency");
+    cSelect.innerHTML='<option value="">Select Constituency</option>';
+    cons.forEach(c=>{
+        cSelect.innerHTML+=`<option value="${c}">${c}</option>`;
+    });
+
+    // Load Party Summary
+    const res2=await fetch(`${API}/mp/summary/${year}`);
+    const data=await res2.json();
+
+    if(!data.success) return;
+
+    let maxSeats = Math.max(...Object.values(data.seats));
+
+    let html="";
+
+    for(let party in data.seats){
+
+        let highlightClass = data.seats[party] === maxSeats
+            ? "gold-party"
+            : "";
+
+        html+=`
+        <div class="fade-in" style="text-align:center;cursor:pointer"
+        onclick="alert('${party} won ${data.seats[party]} seats')">
+
+            <img src="${getLogo(party)}"
+            class="${highlightClass}"
+            style="width:70px;transition:0.3s;">
+
+            <p style="font-weight:bold;margin-top:8px;">
+                ${data.seats[party]}
+            </p>
+
+        </div>`;
+    }
+
+    document.getElementById("summaryBox").innerHTML=html;
+}
+
+
+function getLogo(p){
+
+    p=p.toUpperCase();
+
+    if(p==="BJP") return "bjp.png";
+    if(p==="CONGRESS") return "congress.png";
+    if(p==="AIMIM") return "aimim.png";
+    if(p==="TRS" || p==="BRS") return "brs.png";
+    if(p==="TDP") return "tdp.png";
+    if(p==="CPI") return "cpi.png";
+    if(p==="CPM") return "cpm.png";
+    if(p==="YSR CONGRESS" || p==="YRSCP") return "ysrcp.png";
+
+    return "party.png";
+}
+
+function submitMP(){
+
+    const year=document.getElementById("year").value;
+    const constituency=document.getElementById("constituency").value;
+
+    if(!year || !constituency){
+        alert("Select Year and Constituency");
+        return;
+    }
+
+    window.location.href=
+    `mp_result.html?year=${year}&constituency=${constituency}`;
+}
+</script>
+
+
+</body>
+</html>

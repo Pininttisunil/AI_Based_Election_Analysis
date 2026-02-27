@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Details - Telangana Election Commission</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #dbeafe;   /* single color */
+    overflow-x: hidden;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.header img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+}
+.header-title {
+    font-size: 56px;
+    font-weight: bold;
+    color: #1e3a8a;
+}
+
+/* Navbar */
+.nav {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background: #1e3a8a;
+    color: white;
+}
+.nav a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 8px 14px;
+}
+.nav a:hover {
+    background: white;
+    color: #1e3a8a;
+}
+
+/* Profile Photo */
+.profile-photo {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #1e3a8a;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.45);
+    margin: 0 auto 25px;
+    display: block;
+    animation: fadeScale 1s ease-out;
+}
+
+/* 3D GLASS CARD */
+.details-box {
+    width: 70%;
+    margin: 60px auto;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(8px);
+    box-shadow: 0px 12px 30px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.5);
+    transform: perspective(900px) translateZ(15px);
+    font-size: 22px;
+}
+.details-box p {
+    margin: 15px 0;
+    font-size: 26px;
+    font-weight: 600;
+    color: #0f172a;
+    text-shadow: 
+        2px 2px 4px rgba(0,0,0,0.25),
+        -1px -1px 1px rgba(255,255,255,0.8);
+}
+
+.details-box b {
+    font-size: 30px;
+    color: #1e3a8a;
+    font-weight: 900;
+    text-shadow: 
+        3px 3px 6px rgba(0,0,0,0.35),
+        -2px -2px 4px rgba(255,255,255,0.8);
+}
+
+/* Back Button */
+.back-btn {
+    margin-top: 20px;
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.back-btn:hover { opacity: 0.9; }
+
+/* Chatbot Button + Blink */
+.chatbot-btn {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 70px;
+        height: 70px;
+        background: #adccf8;
+        color: white;
+        font-size: 14px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.25);
+        transition: transform 0.25s;
+    }
+@keyframes blinkGlow {
+  0% { box-shadow: 0 0 10px rgba(0,150,255,0.6); }
+  50% { box-shadow: 0 0 30px rgba(0,150,255,1); }
+  100% { box-shadow: 0 0 10px rgba(0,150,255,0.6); }
+}
+.chatbot-btn:hover {
+        transform: scale(1.1) rotate(5deg);
+        background: #72ccf2;
+    }
+
+/* Footer */
+.footer {
+    margin-top: 200px;
+    font-size: 18px;
+    text-align: center;
+    color: #374151;
+}
+
+/* 📱 Mobile */
+@media(max-width: 600px) {
+    .header img { width: 80px; height: 80px; }
+    .header-title { font-size: 28px; }
+    .details-box { width: 90%; font-size: 18px; }
+    .back-btn { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <img src="gov_logo.png" alt="Gov Logo">
+    <div class="header-title">AI Election Analysis</div>
+    <img src="election_logo.png" alt="Election Logo">
+</div>
+
+<!-- NAV -->
+<div class="nav">
+    <a href="index.html">Home</a>
+    <a href="mla.html">MLA</a>
+    <a href="mp.html">MP</a>
+    <a href="mlc.html">MLC</a>
+    <a href="sarpanch.html">Sarpanch</a>
+    <a href="mptc.html">MPTC</a>
+    <a href="zptc.html">ZPTC</a>
+    <a href="municipality.html">Municipality</a>
+    <a href="profile.html"><b>Your Details</b></a>
+</div>
+
+<div class="details-box" id="details" style="text-align:center;">
+
+    <img src="default_pic.png" class="profile-photo">
+
+    <p>
+        <b>Download Your e-EPIC (Digital Voter ID Card)</b>
+    </p>
+
+    <p style="margin-top:30px;">
+        <a href="https://voters.eci.gov.in/home/e-epic-download"
+           target="_blank"
+           style="
+                text-decoration:none;
+                background:#1e3a8a;
+                color:white;
+                padding:15px 28px;
+                border-radius:8px;
+                font-size:24px;
+                font-weight:bold;
+                box-shadow:0px 8px 25px rgba(0,0,0,0.35);
+                transition:0.3s;
+                display:inline-block;
+           "
+           onmouseover="this.style.transform='scale(1.05)'"
+           onmouseout="this.style.transform='scale(1)'"
+        >
+            Download e-EPIC Card
+        </a>
+    </p>
+
+    <p style="font-size:18px; margin-top:25px; color:#374151;">
+        🔒 You will be redirected to the official Election Commission of India
+        website for secure login and download.
+    </p>
+
+</div>
+
+<div style="text-align:center;">
+<button class="back-btn" onclick="location.href='index.html'">Back</button>
+</div>
+
+<!-- AI CHATBOT BUTTON -->
+<div class="chatbot-btn" onclick="window.location.href='chat.html'">
+    AI Chat<br>Bot
+</div>
+</div>
+
+<div class="footer">@AI_ElectionTeam</div>
+
+
+
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Municipality Result</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #dbeafe;   /* single color */
+    overflow-x: hidden;
+}
+
+.card{
+    width:80%;
+    margin:60px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+.logos{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.logos img{
+    width:100px;
+    cursor:pointer;
+    transition:transform 0.3s;
+}
+
+.logos img:hover{
+    transform:scale(1.2);
+}
+
+.seat-box{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(#dbeafe, #fef9c3);
+        overflow-x: hidden;
+    }
+
+    /* HEADER AREA */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background: rgb(249, 251, 252);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .header img {
+        width: 180px;
+        height: 180px;
+        object-fit: contain;
+        transition: transform 0.4s;
+    }
+
+    .header img:hover {
+        transform: rotateY(360deg);
+    }
+
+    .header-title {
+        font-size: 56px;
+        font-weight: bold;
+        color: #1e3a8a;
+        text-shadow: 1px 1px 2px white;
+        text-align: center;
+        flex: 1;
+    }
+
+    /* NAV BAR */
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+        align-items: center;
+        padding: 12px;
+        background: #1e3a8a;
+        color: white;
+    }
+
+    .nav a {
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        transition: 0.25s;
+        font-size: 18px;
+    }
+
+    .nav a:hover {
+        background: white;
+        color: #1e3a8a;
+        transform: translateY(-4px);
+    }
+
+    /* WELCOME SECTION */
+    .welcome {
+        text-align: center;
+        margin-top: 200px;
+        font-size: 80px;
+        font-weight: bold;
+        color: #0f172a;
+        animation: fadeScale 1.5s ease-out;
+    }
+
+    @keyframes fadeScale {
+        0% { opacity: 0; transform: scale(0.7); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* AI CHATBOT */
+    .chatbot-btn {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 70px;
+        height: 70px;
+        background: #adccf8;
+        color: white;
+        font-size: 14px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.25);
+        transition: transform 0.25s;
+    }
+
+    .chatbot-btn:hover {
+        transform: scale(1.1) rotate(5deg);
+        background: #72ccf2;
+    }
+
+    .footer {
+        margin-top: 250px;
+        font-size: 22px;
+        text-align: center;
+        color: #374151;
+    }
+
+    /* 📱 MOBILE RESPONSIVE */
+    @media(max-width: 768px) {
+        .header {
+            padding: 10px 15px;
+        }
+        .header img {
+            width: 80px;
+            height: 80px;
+        }
+        .header-title {
+            font-size: 32px;
+        }
+        .nav a {
+            font-size: 15px;
+            padding: 5px 8px;
+        }
+        .welcome {
+            margin-top: 120px;
+            font-size: 36px;
+        }
+        .footer {
+            margin-top: 150px;
+            font-size: 16px;
+        }
+        .chatbot-btn {
+            width: 55px;
+            height: 55px;
+            font-size: 11px;
+        }
+    }
+/* Back Button */
+.back-btn {
+    margin-top: 25px;
+    padding: 12px 25px;
+    font-size: 18px;
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.dashboard-box{
+    margin-top:40px;
+    padding:20px;
+    background:#f8fafc;
+    border-radius:12px;
+}
+
+/* ✅ GRAPH SIZE CONTROL */
+.chart-box{
+    width:55%;
+    margin:30px auto;
+}
+
+.chart-box canvas{
+    max-height:280px !important;
+}
+@keyframes fadeScale {
+    from { opacity: 0.5; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1.1); }
+}
+    /* 📱 SMALL PHONE FIX */
+    @media(max-width: 480px) {
+        .nav {
+            gap: 10px;
+        }
+        .nav a {
+            padding: 4px 6px;
+            font-size: 14px; 
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="gov_logo.png" alt="Gov Logo">
+    <div class="header-title">AI Election Analysis</div>
+    <img src="election_logo.png" alt="Election Logo">
+</div>
+
+<div class="nav">
+    <a href="index.html">Home</a>
+    <a href="mla.html">MLA</a>
+    <a href="mp.html">MP</a>
+    <a href="mlc.html">MLC</a>
+    <a href="sarpanch.html">Sarpanch</a>
+    <a href="mptc.html"><b>MPTC</b></a>
+    <a href="zptc.html">ZPTC</a>
+    <a href="municipality.html">Municipality</a>
+    <a href="profile.html">Your Details</a>
+</div>
+
+<div class="card">
+
+<h3 id="municipalityName" style="color:#1e3a8a;"></h3>
+
+<div class="seat-box" id="seatDisplay"></div>
+
+
+<div class="result-card">
+
+<h2 id="title" style="text-align:center;color:#1e3a8a;"></h2>
+
+<div class="result-top">
+<h4 style="margin-top:15px;">Winner Party</h4>
+<img id="winnerLogo" style="width:120px;height:120px;object-fit:contain;">
+<!-- LEFT : WARD DETAILS -->
+<div>
+<h3>Ward Winner Details</h3>
+
+<p><b>Ward No:</b> <span id="ward"></span></p>
+<p><b>Reserved For:</b> <span id="reserved"></span></p>
+
+<p><b>Candidate:</b> <span id="candidate"></span></p>
+<p><b>Status:</b> <span id="status"></span></p>
+
+<p><b>Total Votes:</b> <span id="totalVotes"></span></p>
+<p><b>Votes Secured:</b> <span id="securedVotes"></span></p>
+<p><b>Vote Share:</b> <span id="voteShare"></span></p>
+
+</div>
+
+<!-- RIGHT : SEAT DISTRIBUTION -->
+<div>
+<h3 style="text-align:center">Seat Distribution</h3>
+<div id="seatBox"></div>
+</div>
+
+</div>
+
+<!-- GRAPHS -->
+<div class="dashboard-box">
+<h2 style="text-align:center;color:#1e3a8a;">
+Detailed Analysis of Votes
+</h2>
+
+<div class="chart-box"><canvas id="chart1"></canvas></div>
+<div class="chart-box"><canvas id="chart2"></canvas></div>
+
+</div>
+
+</div>
+<button class="back-btn" onclick="location.href='municipality.html'">⬅ Back</button>
+
+<div class="chatbot-btn" onclick="window.location.href='chat.html'">
+    AI Chat<br>Bot
+</div>
+
+<div class="footer">@AI_ElectionTeam</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const API="http://localhost:5000";
+const params=new URLSearchParams(window.location.search);
+function getPartyLogo(party){
+
+party = party.toUpperCase();
+
+return party === "BJP" ? "bjp.png" :
+       party === "INC" ? "congress.png" :
+       party === "BRS" ? "brs.png" :
+       party === "TRS" ? "trs.png" :
+       party === "AIMIM" ? "aimim.png" :
+       party === "TDP" ? "tdp.png" :
+       party === "CPI" ? "cpi.png" :
+       party === "BSP" ? "bsp.png" :
+       party === "AIFB" ? "aifb.png" :
+       party === "CPM" ? "cpi.png" :
+       party === "IND" || party==="INDEPENDENT" ? "default_pic.png" :
+       "party.png";
+}
+fetch(`${API}/municipality/result?year=${params.get("year")}
+&district=${params.get("district")}
+&municipality=${params.get("municipality")}
+&ward=${params.get("ward")}`)
+.then(r=>r.json())
+.then(d=>{
+
+document.getElementById("title").innerText =
+`${d.district} - ${d.municipality} (Total Wards: ${d.wards})`;
+
+document.getElementById("ward").innerText=d.ward_no;
+document.getElementById("reserved").innerText=d.reserved;
+document.getElementById("candidate").innerText=d.candidate;
+document.getElementById("status").innerText=d.status;
+document.getElementById("totalVotes").innerText=d.total_votes;
+document.getElementById("securedVotes").innerText=d.votes_secured;
+document.getElementById("voteShare").innerText=d.vote_share+" %";
+/* ✅ WINNER PARTY LOGO FIX */
+document.getElementById("winnerLogo").src =
+    getPartyLogo(d.winner_party);
+
+/* ========= SEAT DISTRIBUTION ========= */
+let html="";
+
+for(const party in d.seats){
+
+let isTop = d.seats[party] === d.max_seat;
+
+html += `
+<div style="
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+margin:10px;
+${isTop ? "color:gold;font-weight:bold;font-size:20px" : ""}
+">
+
+<img src="${getPartyLogo(party)}"
+style="
+width:55px;
+height:55px;
+object-fit:contain;
+${isTop ? "filter: drop-shadow(0 0 10px gold);" : ""}
+">
+
+<span>${party} : ${d.seats[party]} seats</span>
+
+</div>
+`;
+}
+
+document.getElementById("seatBox").innerHTML = html;
+
+/* ========= GRAPHS ========= */
+
+new Chart(chart1,{
+type:"bar",
+data:{
+labels:["Total Votes","Votes Secured"],
+datasets:[{
+data:[d.total_votes,d.votes_secured],
+backgroundColor:["#2563eb","#16a34a"]
+}]
+}
+});
+
+new Chart(chart2,{
+type:"doughnut",
+data:{
+labels:["Secured","Remaining"],
+datasets:[{
+data:[
+d.votes_secured,
+d.total_votes-d.votes_secured
+],
+backgroundColor:["#22c55e","#ef4444"]
+}]
+}
+});
+
+});
+</script>
+</body>
+</html>

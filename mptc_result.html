@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPTC Dashboard - Coming Soon</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #dbeafe;   /* single color */
+    overflow-x: hidden;
+}
+
+    /* HEADER AREA */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background: rgb(249, 251, 252);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .header img {
+        width: 180px;
+        height: 180px;
+        object-fit: contain;
+        transition: transform 0.4s;
+    }
+
+    .header img:hover {
+        transform: rotateY(360deg);
+    }
+
+    .header-title {
+        font-size: 56px;
+        font-weight: bold;
+        color: #1e3a8a;
+        text-shadow: 1px 1px 2px white;
+        text-align: center;
+        flex: 1;
+    }
+
+    /* NAV BAR */
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+        align-items: center;
+        padding: 12px;
+        background: #1e3a8a;
+        color: white;
+    }
+
+    .nav a {
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        transition: 0.25s;
+        font-size: 18px;
+    }
+
+    .nav a:hover {
+        background: white;
+        color: #1e3a8a;
+        transform: translateY(-4px);
+    }
+
+    /* WELCOME SECTION */
+    .welcome {
+        text-align: center;
+        margin-top: 200px;
+        font-size: 80px;
+        font-weight: bold;
+        color: #0f172a;
+        animation: fadeScale 1.5s ease-out;
+    }
+
+    @keyframes fadeScale {
+        0% { opacity: 0; transform: scale(0.7); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* AI CHATBOT */
+    .chatbot-btn {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 70px;
+        height: 70px;
+        background: #adccf8;
+        color: white;
+        font-size: 14px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.25);
+        transition: transform 0.25s;
+    }
+
+    .chatbot-btn:hover {
+        transform: scale(1.1) rotate(5deg);
+        background: #72ccf2;
+    }
+
+    .footer {
+        margin-top: 250px;
+        font-size: 22px;
+        text-align: center;
+        color: #374151;
+    }
+
+    /* 📱 MOBILE RESPONSIVE */
+    @media(max-width: 768px) {
+        .header {
+            padding: 10px 15px;
+        }
+        .header img {
+            width: 80px;
+            height: 80px;
+        }
+        .header-title {
+            font-size: 32px;
+        }
+        .nav a {
+            font-size: 15px;
+            padding: 5px 8px;
+        }
+        .welcome {
+            margin-top: 120px;
+            font-size: 36px;
+        }
+        .footer {
+            margin-top: 150px;
+            font-size: 16px;
+        }
+        .chatbot-btn {
+            width: 55px;
+            height: 55px;
+            font-size: 11px;
+        }
+    }
+
+.mlc-grid{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    margin-top:20px;
+}
+
+.member{
+    width:160px;
+    padding:15px;
+    background:#f3f4f6;
+    border-radius:12px;
+    box-shadow:0px 6px 15px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.member:hover{
+    transform:scale(1.05);
+}
+
+.member img{
+    margin-top:8px;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+
+/* Coming soon text */
+.soon-text {
+    margin-top: 180px;
+    text-align: center;
+    font-size: 64px;
+    font-weight: bold;
+    color: #0f172a;
+    animation: fadeScale 2s infinite alternate ease-in-out;
+}
+@keyframes fadeScale {
+    from { opacity: 0.5; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1.1); }
+}
+    /* 📱 SMALL PHONE FIX */
+    @media(max-width: 480px) {
+        .nav {
+            gap: 10px;
+        }
+        .nav a {
+            padding: 4px 6px;
+            font-size: 14px;
+        }
+    }
+button {
+    margin-top: 20px;
+    padding: 10px 25px;
+    font-size: 15px;
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #2563eb;
+    transform: scale(1.05);
+}
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+    padding:40px;
+}
+
+.card{
+    background:#f3f4f6;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.card img{
+    width:90px;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="gov_logo.png" alt="Gov Logo">
+    <div class="header-title">AI Election Analysis</div>
+    <img src="election_logo.png" alt="Election Logo">
+</div>
+
+<div class="nav">
+   <a href="index.html">Home</a>
+    <a href="mla.html">MLA</a>
+    <a href="mp.html">MP</a>
+    <a href="mlc.html">MLC</a>
+    <a href="sarpanch.html">Sarpanch</a>
+    <a href="mptc.html"><b>MPTC</b></a>
+    <a href="zptc.html">ZPTC</a>
+    <a href="municipality.html">Municipality</a>
+    <a href="profile.html">Your Details</a>
+</div>
+
+<div style="width:80%;margin:80px auto;background:white;
+padding:40px;border-radius:20px;
+box-shadow:0px 12px 30px rgba(0,0,0,0.3);text-align:center;">
+
+<h2 style="color:#1e3a8a;">MPTC Result</h2>
+
+<div class="container" id="cards"></div>
+
+<button class="back-btn" onclick="history.back()">⬅ Back</button>
+
+
+<div class="chatbot-btn" onclick="window.location.href='chat.html'">
+    AI Chat<br>Bot
+</div>
+
+<div class="footer">@AI_ElectionTeam</div>
+</div>
+
+<script>
+
+const API="http://localhost:5000";
+const params=new URLSearchParams(window.location.search);
+
+const year=params.get("year");
+const district=params.get("district");
+const mandal=params.get("mandal");
+
+fetch(`${API}/mptc/result?year=${encodeURIComponent(year)}&district=${encodeURIComponent(district)}&mandal=${encodeURIComponent(mandal)}`)
+.then(res=>res.json())
+.then(data=>{
+
+    const container=document.getElementById("cards");
+
+    if(!data || data.length===0){
+        container.innerHTML="<h3>No Results Found</h3>";
+        return;
+    }
+
+    let html=`<div class="mlc-grid">`;
+
+    data.forEach((r,index)=>{
+
+        let logo=getLogo(r.party);
+
+        html+=`
+        <div class="member"
+        style="animation:fadeIn 0.8s ease ${index*0.2}s forwards;opacity:0;">
+            <h4>${r.constituency}</h4>
+            <p><b>Year:</b> ${r.year}</p>
+            <img src="${logo}" width="90">
+        </div>`;
+    });
+
+    html+="</div>";
+
+    container.innerHTML=html;
+});
+
+function getLogo(p){
+
+    if(!p) return "party.png";
+
+    p=p.toUpperCase().trim();
+
+    if(p==="TRS" || p==="BRS") return "brs.png";
+    if(p==="INC") return "congress.png";
+    if(p==="BJP") return "bjp.png";
+    if(p==="CPI") return "cpi.png";
+    if(p==="CPM") return "cpi.png";
+    if(p==="IND") return "default_pic.png";
+    if(p==="TDP") return "tdp.png";
+    if(p==="YSRCP") return "ysrcp.png";
+    if(p==="AIMIM") return "aimim.png";
+    if(p==="AIFB") return "aifb.png";
+    if(p==="BSP") return "bsp.png";
+    
+
+    return "party.png";
+}
+
+</script>
+</body>
+</html>

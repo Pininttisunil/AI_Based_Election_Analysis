@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarpanch Dashboard</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #dbeafe;   /* single color */
+    overflow-x: hidden;
+}
+
+    /* HEADER AREA */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background: rgb(249, 251, 252);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .header img {
+        width: 180px;
+        height: 180px;
+        object-fit: contain;
+        transition: transform 0.4s;
+    }
+
+    .header img:hover {
+        transform: rotateY(360deg);
+    }
+
+    .header-title {
+        font-size: 56px;
+        font-weight: bold;
+        color: #1e3a8a;
+        text-shadow: 1px 1px 2px white;
+        text-align: center;
+        flex: 1;
+    }
+
+    /* NAV BAR */
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+        align-items: center;
+        padding: 12px;
+        background: #1e3a8a;
+        color: white;
+    }
+
+    .nav a {
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        transition: 0.25s;
+        font-size: 18px;
+    }
+
+    .nav a:hover {
+        background: white;
+        color: #1e3a8a;
+        transform: translateY(-4px);
+    }
+
+    /* WELCOME SECTION */
+    .welcome {
+        text-align: center;
+        margin-top: 200px;
+        font-size: 80px;
+        font-weight: bold;
+        color: #0f172a;
+        animation: fadeScale 1.5s ease-out;
+    }
+
+    @keyframes fadeScale {
+        0% { opacity: 0; transform: scale(0.7); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* AI CHATBOT */
+    .chatbot-btn {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 70px;
+        height: 70px;
+        background: #adccf8;
+        color: white;
+        font-size: 14px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.25);
+        transition: transform 0.25s;
+    }
+
+    .chatbot-btn:hover {
+        transform: scale(1.1) rotate(5deg);
+        background: #72ccf2;
+    }
+
+    .footer {
+        margin-top: 250px;
+        font-size: 22px;
+        text-align: center;
+        color: #374151;
+    }
+
+    /* 📱 MOBILE RESPONSIVE */
+    @media(max-width: 768px) {
+        .header {
+            padding: 10px 15px;
+        }
+        .header img {
+            width: 80px;
+            height: 80px;
+        }
+        .header-title {
+            font-size: 32px;
+        }
+        .nav a {
+            font-size: 15px;
+            padding: 5px 8px;
+        }
+        .welcome {
+            margin-top: 120px;
+            font-size: 36px;
+        }
+        .footer {
+            margin-top: 150px;
+            font-size: 16px;
+        }
+        .chatbot-btn {
+            width: 55px;
+            height: 55px;
+            font-size: 11px;
+        }
+    }
+/* Coming soon text */
+.soon-text {
+    margin-top: 180px;
+    text-align: center;
+    font-size: 64px;
+    font-weight: bold;
+    color: #0f172a;
+    animation: fadeScale 2s infinite alternate ease-in-out;
+}
+@keyframes fadeScale {
+    from { opacity: 0.5; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1.1); }
+}
+    /* 📱 SMALL PHONE FIX */
+    @media(max-width: 480px) {
+        .nav {
+            gap: 10px;
+        }
+        .nav a {
+            padding: 4px 6px;
+            font-size: 14px;
+        }
+    }
+
+
+/* CENTER CARD */
+.sarpanch-card{
+    width:600px;
+    max-width:90%;
+    margin:100px auto;
+    background:white;
+    padding:50px 40px;
+    border-radius:20px;
+    box-shadow:0px 15px 35px rgba(0,0,0,0.25);
+    text-align:center;
+    animation:fadeIn 1s ease;
+}
+
+
+/* TITLE */
+.sarpanch-card h2{
+    color:#1e3a8a;
+    font-size:32px;
+    margin-bottom:35px;
+}
+
+/* DROPDOWNS */
+select{
+    width:80%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:8px;
+    border:2px solid #1e3a8a;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+select:focus{
+    outline:none;
+    border-color:#2563eb;
+    box-shadow:0 0 8px rgba(37,99,235,0.4);
+}
+
+/* BUTTON */
+button{
+    margin-top:20px;
+    padding:10px 25px;
+    font-size:15px;
+    background:#1e3a8a;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#2563eb;
+    transform:scale(1.05);
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    margin-top:80px;
+    font-size:20px;
+    color:#374151;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="gov_logo.png" alt="Gov Logo">
+    <div class="header-title">AI Election Analysis</div>
+    <img src="election_logo.png" alt="Election Logo">
+</div>
+
+<div class="nav">
+    <a href="index.html">Home</a>
+    <a href="mla.html">MLA</a>
+    <a href="mp.html">MP</a>
+    <a href="mlc.html">MLC</a>
+    <a href="sarpanch.html">Sarpanch</a>
+    <a href="mptc.html"><b>MPTC</b></a>
+    <a href="zptc.html">ZPTC</a>
+    <a href="municipality.html">Municipality</a>
+    <a href="profile.html">Your Details</a>
+</div>
+
+<div class="sarpanch-card">
+
+    <h2>Select Sarpanch Details</h2>
+
+    <select id="year">
+        <option value="">Select Year</option>
+        <option value="2025">2025</option>
+        <option value="2019">2019</option>
+    </select>
+
+    <select id="district">
+        <option value="">Select District</option>
+    </select>
+
+    <select id="mandal">
+        <option value="">Select Mandal</option>
+    </select>
+
+    <select id="gram">
+        <option value="">Select Gram Panchayat</option>
+    </select>
+
+    <br>
+    <button onclick="submitSarpanch()">Submit</button>
+</div>
+
+<script>
+const API="http://localhost:5000";
+
+const yearSelect = document.getElementById("year");
+const districtSelect = document.getElementById("district");
+const mandalSelect = document.getElementById("mandal");
+const gramSelect = document.getElementById("gram");
+
+yearSelect.addEventListener("change", loadDistricts);
+districtSelect.addEventListener("change", loadMandals);
+mandalSelect.addEventListener("change", loadGrams);
+
+async function loadDistricts(){
+
+    const year = yearSelect.value;
+    if(!year) return;
+
+    const res = await fetch(`${API}/sarpanch/districts/${year}`);
+    const data = await res.json();
+
+    districtSelect.innerHTML='<option value="">Select District</option>';
+    mandalSelect.innerHTML='<option value="">Select Mandal</option>';
+    gramSelect.innerHTML='<option value="">Select Gram Panchayat</option>';
+
+    data.forEach(d=>{
+        districtSelect.innerHTML+=`<option value="${d}">${d}</option>`;
+    });
+}
+
+async function loadMandals(){
+
+    const year = yearSelect.value;
+    const d = districtSelect.value;
+    if(!d) return;
+
+    const res = await fetch(`${API}/sarpanch/mandals/${year}/${d}`);
+    const data = await res.json();
+
+    mandalSelect.innerHTML='<option value="">Select Mandal</option>';
+    gramSelect.innerHTML='<option value="">Select Gram Panchayat</option>';
+
+    data.forEach(m=>{
+        mandalSelect.innerHTML+=`<option value="${m}">${m}</option>`;
+    });
+}
+
+async function loadGrams(){
+
+    const year = yearSelect.value;
+    const d = districtSelect.value;
+    const m = mandalSelect.value;
+    if(!m) return;
+
+    const res = await fetch(`${API}/sarpanch/gram/${year}/${d}/${m}`);
+    const data = await res.json();
+
+    gramSelect.innerHTML='<option value="">Select Gram Panchayat</option>';
+
+    data.forEach(g=>{
+        gramSelect.innerHTML+=`<option value="${g}">${g}</option>`;
+    });
+}
+
+function submitSarpanch(){
+
+    const y = yearSelect.value;
+    const d = districtSelect.value;
+    const m = mandalSelect.value;
+    const g = gramSelect.value;
+
+    if(!y||!d||!m||!g){
+        alert("Select All Fields");
+        return;
+    }
+
+    window.location.href =
+    `sarpanch_result.html?year=${y}&district=${d}&mandal=${m}&gram=${g}`;
+}
+</script>
+
+
+
+<div class="chatbot-btn" onclick="window.location.href='chat.html'">
+    AI Chat<br>Bot
+</div>
+
+<div class="footer">@AI_ElectionTeam</div>
+
+</body>
+</html>
